@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 import { color, font, motion, shape, space, type } from "@/styles/tokens.stylex";
 
 const styles = stylex.create({
-  root: { display: "flex", alignItems: "center", gap: space.s3, minWidth: 0 },
+  root: { display: "flex", textAlign: "start", alignItems: "center", gap: space.s3, minWidth: 0 },
   mark: {
     flexShrink: 0,
     width: space.s8,
@@ -25,9 +25,7 @@ const styles = stylex.create({
     fontSize: type.figureSSize,
     color: { default: color.fg, ":hover": color.fgMuted },
     textDecoration: "none",
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-    whiteSpace: "nowrap",
+    overflowWrap: "anywhere",
     transitionProperty: "color",
     transitionDuration: motion.hover,
     transitionTimingFunction: motion.ease
@@ -37,9 +35,7 @@ const styles = stylex.create({
     fontSize: type.microSize,
     letterSpacing: "normal",
     color: color.fgSubtle,
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-    whiteSpace: "nowrap"
+    overflowWrap: "anywhere"
   }
 });
 

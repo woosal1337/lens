@@ -40,11 +40,11 @@
 @layer base {
   html {
     color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
   }
 
   html:has(nav [role="presentation"]) {
     scroll-padding-block-start: 88px;
-    -webkit-text-size-adjust: 100%;
   }
 
   @media (max-width: 1180px) {

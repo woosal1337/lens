@@ -135,7 +135,7 @@ export function OverviewTab({
             title={t("Stories you posted, per month")}
             caption={t("{0} stories in your archive", [t.count(ownStories.length)])}
           >
-            <MonthlyBars unit={t("Followers")} data={storiesByMonth} tone="brand" />
+            <MonthlyBars unit={t("Stories")} data={storiesByMonth} tone="brand" />
           </ChartFrame>
         </>
       }

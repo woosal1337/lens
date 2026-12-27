@@ -13,6 +13,7 @@ import {
   XAxis,
   YAxis
 } from "recharts";
+import { EmptyChart } from "@/components/chart/chart-frame";
 import { AxisTick } from "@/components/chart/axis-tick";
 import { TipCard } from "@/components/chart/tip-card";
 import { type PlacePoint } from "@/lib/analysis/places";
@@ -96,7 +97,7 @@ export function PlaceMap({ points }: { points: readonly PlacePoint[] }) {
     [points]
   );
 
-  if (points.length === 0) return null;
+  if (points.length === 0) return <EmptyChart />;
 
   return (
     <ResponsiveContainer width="100%" height="100%">

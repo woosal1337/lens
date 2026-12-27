@@ -45,7 +45,7 @@ const styles = stylex.create({
     marginInline: "auto",
     display: "grid",
     gridTemplateColumns: {
-      default: "minmax(0, 1fr) auto minmax(0, 1fr)",
+      default: "minmax(0, 1fr) auto minmax(max-content, 1fr)",
       "@media (max-width: 1180px)": "minmax(0, 1fr) auto"
     },
     gridAutoFlow: { default: "row", "@media (max-width: 1180px)": "dense" },
@@ -60,12 +60,14 @@ const styles = stylex.create({
     gap: space.s2
   },
   wide: { display: { default: "flex", "@media (max-width: 840px)": "none" } },
+  home: { display: "inline-flex", textDecoration: "none" },
   navStart: { display: "flex", alignItems: "center", justifyContent: "flex-start", minWidth: 0 },
   brand: { display: "flex", alignItems: "baseline", gap: space.s3, minWidth: 0 },
   handle: {
     fontFamily: font.mono,
     fontSize: type.microSize,
     color: color.fgSubtle,
+    display: { default: "inline", "@media (max-width: 480px)": "none" },
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap"
@@ -106,7 +108,7 @@ const styles = stylex.create({
     color: color.fgOnAction,
     backgroundColor: { default: color.action, ":hover": color.action }
   },
-  hideOnNarrow: { display: { default: "inline", "@media (max-width: 1640px)": "none" } },
+  hideOnNarrow: { display: { default: "inline", "@media (max-width: 1350px)": "none" } },
   actions: {
     display: "flex",
     alignItems: "center",
@@ -158,7 +160,13 @@ export function AppFrame({
       <nav {...withGlass(stylex.props(styles.nav))}>
         <div {...stylex.props(styles.navInner)}>
           <div {...stylex.props(styles.navStart, styles.brand)}>
-            <Wordmark />
+            {onClose === undefined ? (
+              <a aria-label={t("Go to the start")} href="/" {...stylex.props(styles.home)}>
+                <Wordmark />
+              </a>
+            ) : (
+              <Wordmark />
+            )}
             <span title={handle} {...stylex.props(styles.handle)}>
               {handle}
             </span>
@@ -173,7 +181,11 @@ export function AppFrame({
               active={active}
               onSelect={onSelect}
             />
-            {close}
+            {close ?? (
+              <Text size="micro" tone="subtle" as="span">
+                {detail}
+              </Text>
+            )}
           </div>
           <div
             aria-label={t("Sections")}

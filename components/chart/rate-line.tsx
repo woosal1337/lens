@@ -13,13 +13,14 @@ import {
   XAxis,
   YAxis
 } from "recharts";
+import { EmptyChart } from "@/components/chart/chart-frame";
 import { AxisTick } from "@/components/chart/axis-tick";
 import { ChartTooltip } from "@/components/chart/chart-tooltip";
 import { color, font, series as palette, type } from "@/styles/tokens.stylex";
 
 export type RatePoint = { key: string; value: number };
 
-const MARGIN = { top: 24, right: 22, bottom: 0, left: 14 };
+const MARGIN = { top: 24, right: 22, bottom: 0, left: 22 };
 const AXIS_HEIGHT = 22;
 const DOT = 3.5;
 const ACTIVE_DOT = 5.5;
@@ -78,7 +79,7 @@ export function RateLine({
   const t = useTranslation();
   const brand = tone === "brand";
   const stroke = brand ? palette.brand : palette.first;
-  if (data.length === 0) return null;
+  if (data.length === 0) return <EmptyChart />;
 
   return (
     <ResponsiveContainer width="100%" height="100%">
@@ -108,7 +109,7 @@ export function RateLine({
           activeDot={brand ? BRAND_ACTIVE : FIRST_ACTIVE}
           isAnimationActive={false}
         >
-          <LabelList dataKey="value" content={RATE} />
+          {data.length <= 5 ? <LabelList dataKey="value" content={RATE} /> : null}
         </Line>
       </LineChart>
     </ResponsiveContainer>

@@ -11,21 +11,12 @@ const styles = stylex.create({
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
-    justifyContent: "space-between",
     gap: space.s3,
     width: "100%",
     minWidth: 0
   },
-  lead: {
-    display: "flex",
-    flexWrap: "wrap",
-    alignItems: "center",
-    gap: space.s3,
-    minWidth: 0,
-    maxWidth: "100%",
-    flexGrow: 1
-  },
   tail: {
+    marginInlineStart: "auto",
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
@@ -51,7 +42,7 @@ export function Toolbar({
 
   return (
     <div {...stylex.props(styles.root)}>
-      <div {...stylex.props(styles.lead)}>{children}</div>
+      {children}
       <div {...stylex.props(styles.tail)}>
         <Text size="label" tone="subtle" as="span">
           {t.count(rows)} {t.known(unit)}

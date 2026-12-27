@@ -57,9 +57,11 @@ type Choice = CardStat & { id: string; safe: boolean };
 
 const styles = stylex.create({
   stage: {
-    height: "100%",
     display: "grid",
-    gridTemplateColumns: { default: "1fr 1fr", "@media (max-width: 900px)": "1fr" },
+    gridTemplateColumns: {
+      default: "repeat(2, minmax(0, 1fr))",
+      "@media (max-width: 900px)": "minmax(0, 1fr)"
+    },
     gap: space.s4,
     minWidth: 0
   },
@@ -74,7 +76,21 @@ const styles = stylex.create({
     backgroundColor: color.surfaceSunken,
     overflow: "hidden"
   },
-  canvas: { maxWidth: "100%", maxHeight: "100%", borderRadius: shapes.radiusM },
+  preview: {
+    maxHeight: shapes.panelHeight,
+    gridTemplateColumns: "minmax(0, 1fr)",
+    gridTemplateRows: "minmax(0, 1fr)"
+  },
+  canvas: {
+    width: "auto",
+    height: "auto",
+    minHeight: 0,
+    minWidth: 0,
+    maxWidth: "100%",
+    maxHeight: "100%",
+    objectFit: "contain",
+    borderRadius: shapes.radiusM
+  },
   probe: {
     position: "absolute",
     width: 0,
@@ -99,7 +115,7 @@ export function ShareTab({ model, graph }: { model: ExportModel; graph: Graph })
   const t = useTranslation();
 
   const [shape, setShape] = useState<CardShape>("square");
-  const [picked, setPicked] = useState<string[]>([]);
+  const [picked, setPicked] = useState<string[]>(["messages", "share"]);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const groundRef = useRef<HTMLDivElement>(null);
   const mutedRef = useRef<HTMLSpanElement>(null);
@@ -207,7 +223,7 @@ export function ShareTab({ model, graph }: { model: ExportModel; graph: Graph })
     drawCard(canvas, {
       shape,
       footer: t("Read on my own machine with Lens. Nothing uploaded."),
-      stats: stats.length > 0 ? stats : choices.slice(0, 2),
+      stats,
       palette: {
         ground:
           groundRef.current === null ? "" : getComputedStyle(groundRef.current).backgroundColor,
@@ -345,6 +361,7 @@ export function ShareTab({ model, graph }: { model: ExportModel; graph: Graph })
           action={
             <Button
               label={t("Save the card")}
+              disabled={stats.length === 0}
               size="small"
               onClick={() => {
                 if (canvasRef.current) saveCard(canvasRef.current, `lens-card-${shape}`);
@@ -379,8 +396,14 @@ export function ShareTab({ model, graph }: { model: ExportModel; graph: Graph })
               );
             }}
           />
-          <div {...stylex.props(styles.frame)}>
-            <canvas ref={canvasRef} {...stylex.props(styles.canvas)} />
+          <div {...stylex.props(styles.frame, styles.preview)}>
+            {stats.length === 0 ? (
+              <Text>
+                {t("Pick a shape and up to four numbers. The preview redraws as you tap.")}
+              </Text>
+            ) : (
+              <canvas ref={canvasRef} {...stylex.props(styles.canvas)} />
+            )}
           </div>
         </div>
       }

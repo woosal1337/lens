@@ -1,5 +1,10 @@
 export const turkish = {
   Total: "Toplam",
+  "Sort by": "Sıralama",
+  "Original order": "İlk sıra",
+  Ascending: "Artan",
+  Descending: "Azalan",
+  "No records to show": "Gösterilecek kayıt yok",
   "One-sided": "Tek taraflı",
   "Lens — page not found": "Lens — sayfa bulunamadı",
   "This page does not exist": "Bu sayfa yok",
@@ -902,8 +907,8 @@ export const turkish = {
   Thursday: "Perşembe",
   Friday: "Cuma",
   Saturday: "Cumartesi",
-  "Every timestamped stream on one axis. A darker block means a busier month. The orange row keeps 30 days only.":
-    "Tarihli tüm etkinlikler tek eksende. Daha koyu bir alan, daha yoğun bir ay demektir. Turuncu satır yalnızca 30 günü kapsar.",
+  "Every timestamped stream on one axis. A darker block means a busier month. The blue row shows the last 30 days.":
+    "Tarihli tüm etkinlikler tek eksende. Daha koyu bir alan, daha yoğun bir ay demektir. Mavi satır son 30 günü gösterir.",
   "The same streams as numbers, with the first and the last record in each one.":
     "Aynı etkinliklerin sayıları ve her birindeki ilk ve son kayıt.",
   "Pick a date. Lens then lists every action your export holds for that day, in order.":

@@ -13,6 +13,7 @@ import {
   XAxis,
   YAxis
 } from "recharts";
+import { EmptyChart } from "@/components/chart/chart-frame";
 import { AxisTick } from "@/components/chart/axis-tick";
 import { ChartTooltip } from "@/components/chart/chart-tooltip";
 import { type SeriesPoint, toCumulative } from "@/lib/analysis/buckets";
@@ -93,7 +94,7 @@ export function CumulativeLines({ series }: { series: readonly Series[] }) {
     (at, index, values) => index === 0 || monthOf(String(at)) !== monthOf(String(values[index - 1]))
   );
 
-  if (data.length === 0) return null;
+  if (data.length === 0) return <EmptyChart />;
 
   return (
     <ResponsiveContainer width="100%" height="100%">

@@ -7,6 +7,7 @@ import * as stylex from "@stylexjs/stylex";
 import { ParentSize } from "@visx/responsive";
 import { scaleBand } from "@visx/scale";
 import { Group } from "@visx/group";
+import { EmptyChart } from "@/components/chart/chart-frame";
 import { AxisTick } from "@/components/chart/axis-tick";
 import { TipCard } from "@/components/chart/tip-card";
 
@@ -29,7 +30,7 @@ type Hover = {
   tone: string;
 };
 
-const LABEL_WIDTH = 168;
+const LABEL_WIDTH = 196;
 const AXIS = 22;
 const GAP = 10;
 const YEAR_STEP = 12;
@@ -51,7 +52,8 @@ export function StreamBands({
   return (
     <ParentSize>
       {({ width, height }) => {
-        if (width < 1 || height < 1 || rows.length === 0 || months.length === 0) return null;
+        if (width < 1 || height < 1 || rows.length === 0 || months.length === 0)
+          return <EmptyChart />;
         return <Bands rows={rows} months={months} width={width} height={height} />;
       }}
     </ParentSize>
@@ -73,7 +75,8 @@ function Bands({
 
   const [hover, setHover] = useState<Hover | null>(null);
 
-  const plotStart = Math.min(LABEL_WIDTH, width * 0.3);
+  const stacked = width < 560;
+  const plotStart = stacked ? 0 : LABEL_WIDTH;
   const plotWidth = Math.max(1, width - plotStart - GAP);
   const plotHeight = Math.max(1, height - AXIS);
 
@@ -83,8 +86,10 @@ function Bands({
     padding: 0.22
   });
   const cell = plotWidth / months.length;
-  const band = yScale.bandwidth();
-  const ticks = months.filter((_, index) => index % YEAR_STEP === 0);
+  const labelSpace = stacked ? 16 : 0;
+  const band = Math.max(1, yScale.bandwidth() - labelSpace);
+  const stride = YEAR_STEP * Math.max(1, Math.ceil(40 / (cell * YEAR_STEP)));
+  const ticks = months.filter((_, index) => index % stride === 0 && index * cell <= plotWidth - 24);
 
   const track = (event: React.PointerEvent<SVGSVGElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -94,7 +99,7 @@ function Bands({
     const month = months[index];
     const row = rows.find((entry) => {
       const top = yScale(entry.id) ?? 0;
-      return y >= top && y <= top + band;
+      return y >= top && y <= top + labelSpace + band;
     });
     if (month === undefined || row === undefined || index < 0) {
       setHover(null);
@@ -124,7 +129,7 @@ function Bands({
       >
         <Group>
           {rows.map((row) => {
-            const top = yScale(row.id) ?? 0;
+            const top = (yScale(row.id) ?? 0) + labelSpace;
             const peak = Math.max(1, ...row.months.values());
             const fill = row.short ? series.brand : series.first;
             const lit = hover?.label === row.label;
@@ -159,10 +164,10 @@ function Bands({
           {rows.map((row) => (
             <AxisTick
               key={row.id}
-              x={plotStart - GAP}
-              y={(yScale(row.id) ?? 0) + band / 2}
+              x={stacked ? 0 : plotStart - GAP}
+              y={(yScale(row.id) ?? 0) + (stacked ? 7 : band / 2)}
               dy={4}
-              textAnchor="end"
+              textAnchor={stacked ? "start" : "end"}
               strong={hover?.label === row.label}
               payload={{ value: row.label }}
             />
