@@ -224,10 +224,20 @@ function createReplyColumns(t: Translator) {
   return REPLY_COLUMNS;
 }
 
-export function StoriesTab({ model, graph }: { model: ExportModel; graph: Graph }) {
+export function StoriesTab({
+  model,
+  graph,
+  initialView
+}: {
+  model: ExportModel;
+  graph: Graph;
+  initialView: string | undefined;
+}) {
   const t = useTranslation();
 
-  const [view, setView] = useState<ViewId>("watched");
+  const [view, setView] = useState<ViewId>(
+    () => createViews(t).find((item) => item.id === initialView)?.id ?? "watched"
+  );
   const [query, setQuery] = useState("");
 
   const viewTally = useMemo(() => {

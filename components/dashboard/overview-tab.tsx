@@ -41,7 +41,7 @@ export function OverviewTab({
 }: {
   model: ExportModel;
   graph: Graph;
-  onOpen: (tab: string) => void;
+  onOpen: (tab: string, view?: string) => void;
 }) {
   const t = useTranslation();
 
@@ -103,6 +103,9 @@ export function OverviewTab({
             label={t("Mutuals you never liked")}
             icon="neverLiked"
             value={graph.coldMutuals.length}
+            onOpen={() => {
+              onOpen("likes", "cold");
+            }}
             hint={t("of {0} mutual follows", [t.count(graph.mutual.length)])}
             tone="signal"
           />
@@ -110,6 +113,9 @@ export function OverviewTab({
             label={t("Likes you gave")}
             icon="likes"
             value={model.likedPosts.length}
+            onOpen={() => {
+              onOpen("likes", "likes");
+            }}
             hint={t("across {0} accounts", [t.count(likeOwners)])}
           />
         </>
@@ -159,7 +165,7 @@ export function OverviewTab({
                 hint: t("they follow you"),
                 value: model.followers.length,
                 onOpen: () => {
-                  onOpen("connections");
+                  onOpen("connections", "followers");
                 }
               },
               {
@@ -168,7 +174,7 @@ export function OverviewTab({
                 hint: t("you follow them"),
                 value: model.following.length,
                 onOpen: () => {
-                  onOpen("connections");
+                  onOpen("connections", "following");
                 }
               },
               {
@@ -176,13 +182,19 @@ export function OverviewTab({
                 label: t("Mutual"),
                 hint: t("you follow each other"),
                 value: graph.mutual.length,
-                tone: "positive"
+                tone: "positive",
+                onOpen: () => {
+                  onOpen("connections", "mutual");
+                }
               },
               {
                 id: "fans",
                 label: t("Fans"),
                 hint: t("they follow, you do not"),
-                value: graph.fans.length
+                value: graph.fans.length,
+                onOpen: () => {
+                  onOpen("connections", "fans");
+                }
               }
             ]}
           />
@@ -209,7 +221,7 @@ export function OverviewTab({
                 hint: t("you tapped the heart"),
                 value: model.storyLikes.length,
                 onOpen: () => {
-                  onOpen("stories");
+                  onOpen("stories", "liked");
                 }
               },
               {
@@ -224,7 +236,7 @@ export function OverviewTab({
                 hint: t("kept for later"),
                 value: model.saved.length,
                 onOpen: () => {
-                  onOpen("content");
+                  onOpen("content", "saved");
                 }
               }
             ]}
@@ -251,7 +263,7 @@ export function OverviewTab({
                 value: model.contacts.length,
                 tone: "signal",
                 onOpen: () => {
-                  onOpen("tracking");
+                  onOpen("tracking", "contacts");
                 }
               },
               {
@@ -267,7 +279,10 @@ export function OverviewTab({
                 id: "categories",
                 label: t("Categories guessed about you"),
                 hint: t("advertising interests in your export"),
-                value: model.adCategories.length
+                value: model.adCategories.length,
+                onOpen: () => {
+                  onOpen("tracking", "categories");
+                }
               }
             ]}
           />

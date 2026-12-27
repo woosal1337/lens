@@ -290,10 +290,20 @@ function firstLine(caption: string) {
   return line.length > 96 ? `${line.slice(0, 95)}…` : line;
 }
 
-export function LikesTab({ model, graph }: { model: ExportModel; graph: Graph }) {
+export function LikesTab({
+  model,
+  graph,
+  initialView
+}: {
+  model: ExportModel;
+  graph: Graph;
+  initialView: string | undefined;
+}) {
   const t = useTranslation();
 
-  const [view, setView] = useState<ViewId>("accounts");
+  const [view, setView] = useState<ViewId>(
+    () => createViews(t).find((item) => item.id === initialView)?.id ?? "accounts"
+  );
   const [query, setQuery] = useState("");
 
   const topics = useMemo(() => topicRows(model), [model]);

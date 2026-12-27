@@ -93,10 +93,20 @@ function usernamesFor(view: ViewId, model: ExportModel, graph: Graph): string[] 
   }
 }
 
-export function ConnectionsTab({ model, graph }: { model: ExportModel; graph: Graph }) {
+export function ConnectionsTab({
+  model,
+  graph,
+  initialView
+}: {
+  model: ExportModel;
+  graph: Graph;
+  initialView: string | undefined;
+}) {
   const t = useTranslation();
 
-  const [view, setView] = useState<ViewId>("noFollowBack");
+  const [view, setView] = useState<ViewId>(
+    () => createViews(t).find((item) => item.id === initialView)?.id ?? "noFollowBack"
+  );
   const [query, setQuery] = useState("");
 
   const tabs: FilterTab[] = useMemo(
