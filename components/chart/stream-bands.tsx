@@ -127,7 +127,7 @@ function Bands({
             const top = yScale(row.id) ?? 0;
             const peak = Math.max(1, ...row.months.values());
             const fill = row.short ? series.brand : series.first;
-            const lit = hover !== null && hover.label === row.label;
+            const lit = hover?.label === row.label;
             return (
               <Group key={row.id}>
                 <rect
@@ -163,7 +163,7 @@ function Bands({
               y={(yScale(row.id) ?? 0) + band / 2}
               dy={4}
               textAnchor="end"
-              strong={hover !== null && hover.label === row.label}
+              strong={hover?.label === row.label}
               payload={{ value: row.label }}
             />
           ))}

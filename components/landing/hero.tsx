@@ -12,7 +12,7 @@ const styles = stylex.create({
   drop: { maxWidth: shape.splashMax, marginInline: "auto", width: "100%" },
   root: {
     position: "relative",
-    paddingBlockStart: space.s16,
+    paddingBlockStart: { default: space.s16, "@media (max-width: 720px)": space.s8 },
     paddingBlockEnd: space.s12,
     display: "grid",
     placeItems: "center",
@@ -44,10 +44,12 @@ const styles = stylex.create({
 
 export function Hero({
   onChoose,
+  phone,
   browserNote,
   drop
 }: {
   onChoose: () => void;
+  phone: boolean;
   browserNote: string;
   drop?: React.ReactNode;
 }) {
@@ -77,7 +79,10 @@ export function Hero({
             </div>
           </Stack>
           <Row gap={3} center>
-            <Button label={t("Choose export folder")} onClick={onChoose} />
+            <Button
+              label={phone ? t("Open zip files") : t("Choose export folder")}
+              onClick={onChoose}
+            />
             <Button label={t("See a demo")} variant="secondary" href="/preview/" />
           </Row>
           <Text size="label" tone="subtle">

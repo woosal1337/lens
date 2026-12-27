@@ -27,12 +27,14 @@ function createKindLabel(t: Translator) {
 }
 
 const styles = stylex.create({
-  root: { display: "flex", flexDirection: "column", height: "100%", minHeight: 0 },
+  root: { display: "flex", flexDirection: "column", height: shape.panelHeight, minHeight: 0 },
   head: {
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
     gap: space.s4,
+    overflowWrap: "anywhere",
+    flexWrap: "wrap",
     paddingBlockEnd: space.s3,
     borderBlockEndWidth: shape.hairline,
     borderBlockEndStyle: "solid",
@@ -50,7 +52,13 @@ const styles = stylex.create({
     paddingBlock: space.s4,
     paddingInline: space.s2
   },
-  line: { display: "flex", flexDirection: "column", maxWidth: "72%" },
+  line: {
+    display: "flex",
+    flexShrink: 0,
+    overflowWrap: "anywhere",
+    flexDirection: "column",
+    maxWidth: "72%"
+  },
   mine: { alignSelf: "flex-end", alignItems: "flex-end" },
   theirs: { alignSelf: "flex-start", alignItems: "flex-start" },
   bubble: {
@@ -76,7 +84,7 @@ const styles = stylex.create({
     fontFamily: font.sans,
     fontSize: type.microSize,
     fontStyle: "italic",
-    color: color.fgMuted,
+    color: "inherit",
     display: "block",
     paddingBlockEnd: space.s1
   },

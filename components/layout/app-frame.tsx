@@ -45,14 +45,21 @@ const styles = stylex.create({
     marginInline: "auto",
     display: "grid",
     gridTemplateColumns: {
-      default: "1fr auto 1fr",
-      "@media (max-width: 1180px)": "minmax(0, 1fr) minmax(0, 2fr)"
+      default: "minmax(0, 1fr) auto minmax(0, 1fr)",
+      "@media (max-width: 1180px)": "minmax(0, 1fr) auto"
     },
     gridAutoFlow: { default: "row", "@media (max-width: 1180px)": "dense" },
     alignItems: "center",
     gap: { default: space.s4, "@media (max-width: 1180px)": space.s2 }
   },
   tabsRow: { gridColumn: { default: "auto", "@media (max-width: 1180px)": "1 / -1" } },
+  compact: {
+    display: { default: "none", "@media (max-width: 840px)": "flex" },
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: space.s2
+  },
+  wide: { display: { default: "flex", "@media (max-width: 840px)": "none" } },
   navStart: { display: "flex", alignItems: "center", justifyContent: "flex-start", minWidth: 0 },
   brand: { display: "flex", alignItems: "baseline", gap: space.s3, minWidth: 0 },
   handle: {
@@ -69,10 +76,10 @@ const styles = stylex.create({
     gap: space.s1,
     minWidth: 0,
     flexShrink: 0,
-    overflowX: { default: "visible", "@media (max-width: 1180px)": "auto" },
+    justifyContent: "center",
     maxWidth: "100%",
     paddingBlock: { default: 0, "@media (max-width: 1180px)": space.s2 },
-    scrollbarWidth: "none"
+    flexWrap: "wrap"
   },
   tab: {
     display: "inline-flex",
@@ -99,7 +106,7 @@ const styles = stylex.create({
     color: color.fgOnAction,
     backgroundColor: { default: color.action, ":hover": color.action }
   },
-  hideOnNarrow: { display: { default: "inline", "@media (max-width: 1180px)": "none" } },
+  hideOnNarrow: { display: { default: "inline", "@media (max-width: 1640px)": "none" } },
   actions: {
     display: "flex",
     alignItems: "center",
@@ -138,6 +145,13 @@ export function AppFrame({
   const t = useTranslation();
 
   const { mode, toggle } = useMode();
+  const sections = items.flatMap(
+    ({ id, label, icon, items: group }) => group ?? [{ id, label, icon, detail: "" }]
+  );
+  const close =
+    onClose === undefined ? null : (
+      <Button label={t("Open another")} variant="secondary" size="small" onClick={onClose} />
+    );
 
   return (
     <div {...stylex.props(styles.page)}>
@@ -145,10 +159,26 @@ export function AppFrame({
         <div {...stylex.props(styles.navInner)}>
           <div {...stylex.props(styles.navStart, styles.brand)}>
             <Wordmark />
-            <span {...stylex.props(styles.handle)}>{handle}</span>
+            <span title={handle} {...stylex.props(styles.handle)}>
+              {handle}
+            </span>
           </div>
 
-          <div aria-label={t("Sections")} {...stylex.props(styles.tabs, styles.tabsRow)}>
+          <div {...stylex.props(styles.compact, styles.tabsRow)}>
+            <NavMenu
+              label={t("Sections")}
+              icon="overview"
+              compact
+              items={sections}
+              active={active}
+              onSelect={onSelect}
+            />
+            {close}
+          </div>
+          <div
+            aria-label={t("Sections")}
+            {...stylex.props(styles.tabs, styles.tabsRow, styles.wide)}
+          >
             {items.map((item) =>
               item.items === undefined ? (
                 <button
@@ -173,6 +203,7 @@ export function AppFrame({
                   label={item.label}
                   icon={item.icon}
                   items={item.items}
+                  alignEnd={item === items[items.length - 1]}
                   active={active}
                   onSelect={onSelect}
                 />
@@ -193,14 +224,7 @@ export function AppFrame({
               size="small"
               onClick={toggle}
             />
-            {onClose === undefined ? null : (
-              <Button
-                label={t("Open another")}
-                variant="secondary"
-                size="small"
-                onClick={onClose}
-              />
-            )}
+            {close === null ? null : <span {...stylex.props(styles.wide)}>{close}</span>}
           </div>
         </div>
       </nav>

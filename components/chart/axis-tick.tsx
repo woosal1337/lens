@@ -27,7 +27,7 @@ export type TickProps = {
 export function AxisTick({
   x = 0,
   y = 0,
-  dy = 12,
+  dy = 8,
   dx = 0,
   textAnchor = "middle",
   strong = false,

@@ -7,7 +7,7 @@ import * as stylex from "@stylexjs/stylex";
 import { Button, Heading, Row, Stack, Surface, Text } from "@/components/ui";
 import { color, font, shape, space, type } from "@/styles/tokens.stylex";
 
-function createSteps(t: Translator) {
+function createSteps(t: Translator, phone: boolean) {
   const STEPS = [
     {
       title: t("Open Accounts Center"),
@@ -26,13 +26,17 @@ function createSteps(t: Translator) {
       body: t("Meta prepares the files and sends a download notice. The wait varies by account.")
     },
     {
-      title: t("Unzip every part into one folder"),
-      body: t(
-        "Download every archive part. Extract all parts into the same folder and preserve their subfolders."
-      )
+      title: phone
+        ? t("Choose the zip files Meta sent you")
+        : t("Unzip every part into one folder"),
+      body: phone
+        ? t("On a phone, pick the zip files Meta sent you. Lens reads them as they are.")
+        : t(
+            "Download every archive part. Extract all parts into the same folder and preserve their subfolders."
+          )
     },
     {
-      title: t("Choose that folder here"),
+      title: phone ? t("Open zip files") : t("Choose that folder here"),
       body: t("Nothing uploads. The page reads it and stops.")
     }
   ] as const;
@@ -62,9 +66,11 @@ const styles = stylex.create({
 });
 
 export function ExportSteps({
+  phone,
   onChoose,
   onChooseZips
 }: {
+  phone: boolean;
   onChoose: () => void;
   onChooseZips: () => void;
 }) {
@@ -86,12 +92,12 @@ export function ExportSteps({
         <Surface pad="loose">
           <Stack gap={5}>
             <ol {...stylex.props(styles.list)}>
-              {createSteps(t).map((step, index) => (
+              {createSteps(t, phone).map((step, index) => (
                 <li
                   key={step.title}
                   {...stylex.props(
                     styles.step,
-                    index === createSteps(t).length - 1 && styles.lastStep
+                    index === createSteps(t, phone).length - 1 && styles.lastStep
                   )}
                 >
                   <span {...stylex.props(styles.index)}>{index + 1}</span>
@@ -105,12 +111,18 @@ export function ExportSteps({
               ))}
             </ol>
             <Row gap={3}>
-              <Button label={t("Choose export folder")} onClick={onChoose} />
-              <Button
-                label={t("Or open the zip files")}
-                variant="secondary"
-                onClick={onChooseZips}
-              />
+              {phone ? (
+                <Button label={t("Open zip files")} onClick={onChooseZips} />
+              ) : (
+                <>
+                  <Button label={t("Choose export folder")} onClick={onChoose} />
+                  <Button
+                    label={t("Or open the zip files")}
+                    variant="secondary"
+                    onClick={onChooseZips}
+                  />
+                </>
+              )}
             </Row>
           </Stack>
         </Surface>

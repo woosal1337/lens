@@ -9,7 +9,8 @@ const styles = stylex.create({
     position: "relative",
     display: "flex",
     alignItems: "center",
-    flexShrink: 0
+    maxWidth: "100%",
+    width: { default: shape.fieldWidth, "@media (max-width: 720px)": "100%" }
   },
   mark: {
     position: "absolute",
@@ -18,9 +19,10 @@ const styles = stylex.create({
     pointerEvents: "none"
   },
   root: {
-    width: shape.fieldWidth,
+    width: "100%",
+    minWidth: 0,
     fontFamily: font.mono,
-    fontSize: type.figureSSize,
+    fontSize: { default: type.figureSSize, "@media (pointer: coarse)": type.title3Size },
     color: color.fg,
     backgroundColor: color.surfaceSunken,
     paddingBlock: space.s2,

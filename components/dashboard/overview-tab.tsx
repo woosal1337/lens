@@ -30,8 +30,7 @@ const panelStyles = stylex.create({
       "@media (max-width: 720px)": "minmax(0, 1fr)"
     },
     gap: space.s4,
-    alignItems: "stretch",
-    height: "100%"
+    alignItems: "stretch"
   }
 });
 

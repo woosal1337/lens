@@ -15,7 +15,9 @@ const styles = stylex.create({
     zIndex: 20,
     display: "grid",
     placeItems: "center",
-    paddingInline: space.s6,
+    padding: space.s6,
+    overflowY: "auto",
+    gridTemplateColumns: "minmax(0, 1fr)",
     backgroundColor: color.ground
   },
   panel: {

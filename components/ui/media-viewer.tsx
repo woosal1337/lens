@@ -35,15 +35,17 @@ const styles = stylex.create({
     zIndex: 20,
     outline: "none",
     display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr)",
     gridTemplateRows: "auto minmax(0, 1fr) auto",
     gap: space.s4,
-    padding: space.s6,
+    padding: { default: space.s6, "@media (max-width: 720px)": space.s3 },
     backgroundColor: color.surfaceOverlay
   },
   bar: {
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
+    flexWrap: "wrap",
     gap: space.s4,
     width: "100%",
     maxWidth: shape.contentMax,
@@ -80,7 +82,10 @@ const styles = stylex.create({
     display: "flex",
     flexDirection: "column",
     gap: space.s2,
-    textAlign: "center"
+    textAlign: "center",
+    overflowWrap: "anywhere",
+    maxHeight: "26dvh",
+    overflowY: "auto"
   },
   meta: {
     fontFamily: font.mono,

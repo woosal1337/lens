@@ -5,7 +5,7 @@ type Tone = "primary" | "muted" | "subtle" | "signal" | "positive";
 type Size = "body" | "label" | "micro";
 
 const styles = stylex.create({
-  base: { fontFamily: font.sans, margin: 0, textWrap: "pretty" },
+  base: { fontFamily: font.sans, margin: 0, textWrap: "pretty", overflowWrap: "anywhere" },
   body: {
     fontSize: type.bodySize,
     fontWeight: type.bodyWeight,
@@ -53,7 +53,13 @@ export function Text({
 }
 
 const headingStyles = stylex.create({
-  base: { fontFamily: font.sans, color: color.fg, margin: 0, textWrap: "balance" },
+  base: {
+    fontFamily: font.sans,
+    color: color.fg,
+    margin: 0,
+    textWrap: "balance",
+    overflowWrap: "anywhere"
+  },
   display: {
     fontSize: type.displaySize,
     fontWeight: type.displayWeight,

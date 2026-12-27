@@ -11,11 +11,10 @@ export type FilterTab = { id: string; label: string; count?: number };
 const styles = stylex.create({
   root: {
     display: "flex",
-    flexWrap: "nowrap",
+    flexWrap: "wrap",
     gap: space.s1,
-    overflowX: "auto",
     minWidth: 0,
-    scrollbarWidth: "none"
+    maxWidth: "100%"
   },
   tab: {
     display: "inline-flex",
@@ -31,7 +30,8 @@ const styles = stylex.create({
     borderStyle: "solid",
     borderColor: "transparent",
     cursor: "pointer",
-    whiteSpace: "nowrap",
+    maxWidth: "100%",
+    overflowWrap: "anywhere",
     color: { default: color.fgMuted, ":hover": color.fg },
     backgroundColor: { default: "transparent", ":hover": color.surfaceHover },
     transitionProperty: "background-color, color, border-color",

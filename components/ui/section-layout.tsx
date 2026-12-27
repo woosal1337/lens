@@ -10,7 +10,7 @@ import { shape, space } from "@/styles/tokens.stylex";
 const styles = stylex.create({
   root: {
     display: "grid",
-    gridTemplateColumns: "1fr",
+    gridTemplateColumns: "minmax(0, 1fr)",
     gap: space.s6,
     alignContent: "start",
     minHeight: shape.sectionMin
@@ -41,12 +41,10 @@ const styles = stylex.create({
       "@media (max-width: 720px)": "minmax(0, 1fr)"
     },
     gap: space.s4,
-    alignItems: "stretch",
-    height: shape.chartSlot
+    alignItems: "stretch"
   },
-  toolbar: { height: shape.toolbarMin, display: "flex", alignItems: "center", minWidth: 0 },
-  panel: { height: shape.panelHeight, display: "grid", alignContent: "stretch", minWidth: 0 },
-  notice: { height: shape.noticeSlot, overflow: "hidden" }
+  toolbar: { minHeight: shape.toolbarMin, display: "flex", alignItems: "center", minWidth: 0 },
+  panel: { display: "grid", gridTemplateColumns: "minmax(0, 1fr)" }
 });
 
 export function SectionLayout({
@@ -91,9 +89,9 @@ export function SectionLayout({
       {charts === undefined ? null : <div {...stylex.props(styles.charts)}>{charts}</div>}
       {chartsOnly ? null : (
         <>
-          <div {...stylex.props(styles.toolbar)}>{toolbar}</div>
+          {toolbar === undefined ? null : <div {...stylex.props(styles.toolbar)}>{toolbar}</div>}
           <div {...stylex.props(styles.panel)}>{panel}</div>
-          <div {...stylex.props(styles.notice)}>{notice}</div>
+          {notice}
         </>
       )}
     </div>

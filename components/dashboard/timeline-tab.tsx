@@ -68,7 +68,7 @@ function createLede(t: Translator) {
 
 const styles = stylex.create({
   frame: {
-    height: "100%",
+    height: shape.panelHeight,
     padding: space.s5,
     borderRadius: shape.radiusL,
     borderWidth: shape.hairline,

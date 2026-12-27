@@ -20,7 +20,7 @@ import { type PlacePoint } from "@/lib/analysis/places";
 import { color, series } from "@/styles/tokens.stylex";
 
 const MARGIN = { top: 8, right: 14, bottom: 0, left: 6 };
-const AXIS_HEIGHT = 22;
+const AXIS_HEIGHT = 26;
 const AXIS_WIDTH = 46;
 const PAD = 0.18;
 const MIN_SPAN = 1.5;
@@ -67,7 +67,7 @@ function PlaceTip({ active, payload }: { active?: boolean; payload?: { payload?:
   );
 }
 
-const X_TICK = <AxisTick formatter={degree} />;
+const X_TICK = <AxisTick dy={12} formatter={degree} />;
 const Y_TICK = <AxisTick textAnchor="end" dy={4} formatter={degree} />;
 const TIP = <PlaceTip />;
 
