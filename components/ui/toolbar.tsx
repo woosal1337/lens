@@ -9,15 +9,31 @@ import { space } from "@/styles/tokens.stylex";
 const styles = stylex.create({
   root: {
     display: "flex",
-    flexWrap: "nowrap",
+    flexWrap: "wrap",
     alignItems: "center",
     justifyContent: "space-between",
     gap: space.s3,
     width: "100%",
     minWidth: 0
   },
-  lead: { display: "flex", flexWrap: "nowrap", alignItems: "center", gap: space.s3, minWidth: 0 },
-  tail: { display: "flex", flexWrap: "nowrap", alignItems: "center", gap: space.s3, flexShrink: 0 }
+  lead: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: space.s3,
+    minWidth: 0,
+    maxWidth: "100%",
+    flexGrow: 1
+  },
+  tail: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: space.s3,
+    justifyContent: "space-between",
+    maxWidth: "100%",
+    flexGrow: { default: 0, "@media (max-width: 720px)": 1 }
+  }
 });
 
 export function Toolbar({

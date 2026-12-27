@@ -321,7 +321,7 @@ function createMusicColumns(t: Translator) {
 
 const gridStyles = stylex.create({
   frame: {
-    height: "100%",
+    height: shape.panelHeight,
     padding: space.s4,
     borderRadius: shape.radiusL,
     borderWidth: shape.hairline,

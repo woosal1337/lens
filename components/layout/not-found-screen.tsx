@@ -16,6 +16,7 @@ const styles = stylex.create({
   panel: {
     width: "100%",
     maxWidth: shape.displayMax,
+    minWidth: 0,
     padding: space.s6,
     borderRadius: shape.radiusL,
     borderWidth: shape.hairline,
@@ -25,7 +26,7 @@ const styles = stylex.create({
     textAlign: "center"
   },
   mark: { display: "flex", justifyContent: "center" },
-  actions: { display: "flex", justifyContent: "center", gap: space.s3 }
+  actions: { display: "flex", flexWrap: "wrap", justifyContent: "center", gap: space.s3 }
 });
 
 export function NotFoundScreen() {

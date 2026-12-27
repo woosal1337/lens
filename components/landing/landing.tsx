@@ -122,15 +122,18 @@ export function Landing({
   return (
     <SiteFrame>
       <Hero
+        phone={browser.picker === "phone"}
         drop={
-          <DropZone
-            onDropped={(build) => {
-              void run(build);
-            }}
-            onRefuse={setError}
-            fromZips={(zips) => () => filesFromZips(zips)}
-            fromDirectory={(handle) => () => filesFromDirectory(handle)}
-          />
+          browser.picker === "phone" ? null : (
+            <DropZone
+              onDropped={(build) => {
+                void run(build);
+              }}
+              onRefuse={setError}
+              fromZips={(zips) => () => filesFromZips(zips)}
+              fromDirectory={(handle) => () => filesFromDirectory(handle)}
+            />
+          )
         }
         onChoose={() => {
           void choose();
@@ -140,6 +143,7 @@ export function Landing({
       <Claim />
       <Shows />
       <ExportSteps
+        phone={browser.picker === "phone"}
         onChoose={() => {
           void choose();
         }}

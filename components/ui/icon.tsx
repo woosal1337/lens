@@ -79,13 +79,10 @@ export type IconName = keyof typeof GLYPHS;
 type Size = "small" | "medium" | "large";
 type Tone = "primary" | "muted" | "subtle" | "brand" | "signal" | "positive" | "inherit";
 
-const SIZES: Record<Size, string> = {
-  small: space.s3,
-  medium: space.s4,
-  large: space.s6
-};
-
 const styles = stylex.create({
+  small: { width: space.s3, height: space.s3 },
+  medium: { width: space.s4, height: space.s4 },
+  large: { width: space.s6, height: space.s6 },
   base: { flexShrink: 0, display: "inline-flex" },
   primary: { color: color.fg },
   muted: { color: color.fgMuted },
@@ -107,8 +104,8 @@ export function Icon({
 }) {
   const Glyph = GLYPHS[name];
   return (
-    <span {...stylex.props(styles.base, styles[tone])}>
-      <Glyph size={SIZES[size]} strokeWidth={1.75} aria-hidden />
+    <span {...stylex.props(styles.base, styles[size], styles[tone])}>
+      <Glyph size="100%" strokeWidth={1.75} aria-hidden />
     </span>
   );
 }
@@ -117,6 +114,7 @@ const markStyles = stylex.create({
   root: {
     display: "grid",
     placeItems: "center",
+    flexShrink: 0,
     width: space.s8,
     height: space.s8,
     borderRadius: shape.radiusM,

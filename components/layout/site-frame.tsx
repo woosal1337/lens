@@ -75,6 +75,7 @@ function createFooterGroups(t: Translator) {
 const styles = stylex.create({
   page: { minHeight: "100vh", backgroundColor: color.ground, position: "relative" },
   frame: {
+    display: { default: "block", "@media (max-width: 720px)": "none" },
     position: "fixed",
     inset: space.s3,
     borderRadius: shape.radiusL,
@@ -121,6 +122,7 @@ const styles = stylex.create({
     gap: space.s4
   },
   navStart: { display: "flex", alignItems: "center", justifyContent: "flex-start", minWidth: 0 },
+  demo: { display: { default: "flex", "@media (max-width: 480px)": "none" } },
   navEnd: { display: "flex", alignItems: "center", justifyContent: "flex-end", minWidth: 0 },
   wordmark: { display: "inline-flex", textDecoration: "none" },
   links: { display: "flex", justifyContent: "center", gap: space.s5 },
@@ -247,7 +249,9 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
                 size="small"
                 onClick={toggle}
               />
-              <Button label={t("See a demo")} variant="primary" size="small" href="/preview/" />
+              <span {...stylex.props(styles.demo)}>
+                <Button label={t("See a demo")} variant="primary" size="small" href="/preview/" />
+              </span>
             </Row>
           </div>
         </div>

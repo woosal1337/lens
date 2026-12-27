@@ -16,8 +16,8 @@ export const color = stylex.defineVars({
   lineFocus: "light-dark(#0064B1, #4CB5F9)",
 
   fg: "light-dark(#262626, #F5F5F5)",
-  fgMuted: "light-dark(#737373, #A8A8A8)",
-  fgSubtle: "light-dark(#8E8E8E, #737373)",
+  fgMuted: "light-dark(#585858, #B8B8B8)",
+  fgSubtle: "light-dark(#666666, #A1A1A1)",
   fgOnAction: "#FFFFFF",
 
   action: "#0064B1",
@@ -52,7 +52,7 @@ export const font = stylex.defineVars({
 });
 
 export const type = stylex.defineVars({
-  displaySize: "56px",
+  displaySize: "clamp(36px, 9vw, 56px)",
   displayWeight: "350",
   displayTracking: "-0.045em",
   displayLine: "1.02",
@@ -136,9 +136,7 @@ export const shape = stylex.defineVars({
   headMin: "92px",
   captionMin: "36px",
   chartTitleMin: "48px",
-  chartSlot: "344px",
   toolbarMin: "68px",
-  noticeSlot: "140px",
   panelHeight: "520px",
   panelMin: "420px",
   fieldWidth: "260px",

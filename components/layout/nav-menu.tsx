@@ -53,6 +53,10 @@ const styles = stylex.create({
     marginBlockStart: space.s2,
     zIndex: 4,
     width: shape.menuWidth,
+    maxWidth: `calc(100vw - ${space.s8})`,
+    maxHeight: `calc(100dvh - ${space.s16} - ${space.s16} - ${space.s4})`,
+    overflowY: "auto",
+    overscrollBehavior: "contain",
     padding: space.s2,
     display: "flex",
     flexDirection: "column",
@@ -70,7 +74,10 @@ const styles = stylex.create({
     },
     transitionTimingFunction: motion.ease
   },
+  alignEnd: { insetInlineStart: "auto", insetInlineEnd: 0 },
+  compactItem: { alignItems: "center", paddingBlock: space.s2, minHeight: space.s12 },
   item: {
+    flexShrink: 0,
     display: "flex",
     alignItems: "flex-start",
     gap: space.s3,
@@ -110,12 +117,16 @@ export function NavMenu({
   icon,
   items,
   active,
+  compact = false,
+  alignEnd = false,
   onSelect
 }: {
   label: string;
   icon: IconName;
   items: readonly NavChild[];
   active: string;
+  compact?: boolean;
+  alignEnd?: boolean;
   onSelect: (id: string) => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -141,6 +152,31 @@ export function NavMenu({
     focusOnOpen.current = null;
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+      if (
+        event.target instanceof Node &&
+        !trigger.current?.contains(event.target) &&
+        !panel.current?.contains(event.target)
+      )
+        setOpen(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+    };
+  }, [open]);
+
+  function focusMenuItem(key: string) {
+    const buttons = Array.from(panel.current?.querySelectorAll<HTMLButtonElement>("button") ?? []);
+    const current = buttons.findIndex((button) => button === document.activeElement);
+    if (key === "Home") buttons[0]?.focus();
+    else if (key === "End" || (current < 0 && key === "ArrowUp")) buttons.at(-1)?.focus();
+    else
+      buttons[(current + (key === "ArrowUp" ? -1 : 1) + buttons.length) % buttons.length]?.focus();
+  }
+
   function cancelClose() {
     if (timer.current !== null) clearTimeout(timer.current);
     timer.current = null;
@@ -158,12 +194,12 @@ export function NavMenu({
       role="presentation"
       {...stylex.props(styles.root)}
       onPointerEnter={(event) => {
-        if (event.pointerType !== "mouse") return;
+        if (compact || event.pointerType !== "mouse") return;
         cancelClose();
         setOpen(true);
       }}
       onPointerLeave={(event) => {
-        if (event.pointerType === "mouse") scheduleClose();
+        if (!compact && event.pointerType === "mouse") scheduleClose();
       }}
       onBlur={(event) => {
         const next = event.relatedTarget;
@@ -185,18 +221,7 @@ export function NavMenu({
           setOpen(true);
           return;
         }
-        const buttons = Array.from(
-          panel.current?.querySelectorAll<HTMLButtonElement>("button") ?? []
-        );
-        if (buttons.length === 0) return;
-        const current = buttons.findIndex((button) => button === document.activeElement);
-        const next =
-          event.key === "Home"
-            ? 0
-            : event.key === "End"
-              ? buttons.length - 1
-              : (current + (event.key === "ArrowUp" ? -1 : 1) + buttons.length) % buttons.length;
-        buttons[next]?.focus();
+        focusMenuItem(event.key);
       }}
     >
       <button
@@ -211,7 +236,10 @@ export function NavMenu({
         onClick={(event) => {
           cancelClose();
           if (event.detail === 0 && !open) focusOnOpen.current = "first";
-          setOpen((current) => (event.detail > 0 && pointerType.current === "mouse") || !current);
+          setOpen(
+            (current) =>
+              (!compact && event.detail > 0 && pointerType.current === "mouse") || !current
+          );
         }}
         {...stylex.props(styles.trigger, holds && styles.triggerActive)}
       >
@@ -228,12 +256,13 @@ export function NavMenu({
           id={panelId}
           role="menu"
           aria-label={label}
-          {...stylex.props(styles.panel)}
+          {...stylex.props(styles.panel, alignEnd && styles.alignEnd)}
         >
           {items.map((item) => (
             <button
               key={item.id}
               role="menuitem"
+              aria-current={item.id === active ? "page" : undefined}
               tabIndex={-1}
               type="button"
               onClick={() => {
@@ -241,12 +270,16 @@ export function NavMenu({
                 setOpen(false);
                 trigger.current?.focus();
               }}
-              {...stylex.props(styles.item, item.id === active && styles.itemActive)}
+              {...stylex.props(
+                styles.item,
+                compact && styles.compactItem,
+                item.id === active && styles.itemActive
+              )}
             >
               <IconMark name={item.icon} tone={item.id === active ? "signal" : "subtle"} />
               <span {...stylex.props(styles.stack)}>
                 <span {...stylex.props(styles.label)}>{item.label}</span>
-                <span {...stylex.props(styles.detail)}>{item.detail}</span>
+                {compact ? null : <span {...stylex.props(styles.detail)}>{item.detail}</span>}
               </span>
             </button>
           ))}
