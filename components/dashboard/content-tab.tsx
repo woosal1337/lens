@@ -417,10 +417,18 @@ function shownCounts(
   return { ...totals, [view]: sizes.media };
 }
 
-export function ContentTab({ model }: { model: ExportModel }) {
+export function ContentTab({
+  model,
+  initialView
+}: {
+  model: ExportModel;
+  initialView: string | undefined;
+}) {
   const t = useTranslation();
 
-  const [view, setView] = useState<ViewId>("grid");
+  const [view, setView] = useState<ViewId>(
+    () => createViews(t).find((item) => item.id === initialView)?.id ?? "grid"
+  );
   const [query, setQuery] = useState("");
 
   const groups = useMemo(() => {

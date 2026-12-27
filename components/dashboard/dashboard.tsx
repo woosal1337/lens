@@ -31,17 +31,23 @@ const SECTIONS: Record<string, (props: SectionProps) => React.ReactNode> = {
   overview: ({ model, graph, onOpen }) => (
     <OverviewTab model={model} graph={graph} onOpen={onOpen} />
   ),
-  connections: ({ model, graph }) => <ConnectionsTab model={model} graph={graph} />,
+  connections: ({ model, graph, initialView }) => (
+    <ConnectionsTab initialView={initialView} model={model} graph={graph} />
+  ),
   requests: ({ model }) => <RequestsTab model={model} />,
-  likes: ({ model, graph }) => <LikesTab model={model} graph={graph} />,
-  stories: ({ model, graph }) => <StoriesTab model={model} graph={graph} />,
+  likes: ({ model, graph, initialView }) => (
+    <LikesTab initialView={initialView} model={model} graph={graph} />
+  ),
+  stories: ({ model, graph, initialView }) => (
+    <StoriesTab initialView={initialView} model={model} graph={graph} />
+  ),
   messages: () => <MessagesTab />,
-  content: ({ model }) => <ContentTab model={model} />,
+  content: ({ model, initialView }) => <ContentTab initialView={initialView} model={model} />,
   person: ({ model, graph }) => <PersonTab model={model} graph={graph} />,
   people: () => <PeopleTab />,
   growth: ({ model }) => <GrowthTab model={model} />,
   security: ({ model }) => <SecurityTab model={model} />,
-  tracking: ({ model }) => <TrackingTab model={model} />,
+  tracking: ({ model, initialView }) => <TrackingTab initialView={initialView} model={model} />,
   identity: ({ model }) => <IdentityTab model={model} />,
   timeline: ({ model }) => <TimelineTab model={model} />,
   diff: ({ model }) => <DiffTab model={model} />,
@@ -52,7 +58,8 @@ const SECTIONS: Record<string, (props: SectionProps) => React.ReactNode> = {
 type SectionProps = {
   model: ExportModel;
   graph: Graph;
-  onOpen: (tab: string) => void;
+  onOpen: (tab: string, view?: string) => void;
+  initialView: string | undefined;
 };
 
 function Section({ tab, ...props }: SectionProps & { tab: string }) {
@@ -74,6 +81,11 @@ export function Dashboard({
   const t = useTranslation();
 
   const [tab, setTab] = useState("overview");
+  const [initialView, setInitialView] = useState<string>();
+  function openTab(id: string, view?: string) {
+    setTab(id);
+    setInitialView(view);
+  }
   const graph = useMemo(() => buildGraph(model), [model]);
 
   useEffect(() => {
@@ -203,7 +215,7 @@ export function Dashboard({
       <AppFrame
         items={items}
         active={tab}
-        onSelect={setTab}
+        onSelect={openTab}
         handle={
           model.profile.username.length > 0 ? `@${model.profile.username}` : t("your account")
         }
@@ -212,7 +224,13 @@ export function Dashboard({
       >
         <SectionTransition id={tab}>
           <Stack gap={6}>
-            <Section tab={tab} model={model} graph={graph} onOpen={setTab} />
+            <Section
+              tab={tab}
+              model={model}
+              graph={graph}
+              initialView={initialView}
+              onOpen={openTab}
+            />
           </Stack>
         </SectionTransition>
       </AppFrame>

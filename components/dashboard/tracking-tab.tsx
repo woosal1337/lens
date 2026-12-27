@@ -307,10 +307,18 @@ function createAppColumns(t: Translator) {
   return APP_COLUMNS;
 }
 
-export function TrackingTab({ model }: { model: ExportModel }) {
+export function TrackingTab({
+  model,
+  initialView
+}: {
+  model: ExportModel;
+  initialView: string | undefined;
+}) {
   const t = useTranslation();
 
-  const [view, setView] = useState<ViewId>("advertisers");
+  const [view, setView] = useState<ViewId>(
+    () => createViews(t).find((item) => item.id === initialView)?.id ?? "advertisers"
+  );
   const [query, setQuery] = useState("");
 
   const categories = useMemo(
