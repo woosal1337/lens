@@ -84,7 +84,7 @@ const styles = stylex.create({
     fontFamily: font.sans,
     fontSize: type.microSize,
     fontStyle: "italic",
-    color: color.fgMuted,
+    color: "inherit",
     display: "block",
     paddingBlockEnd: space.s1
   },
