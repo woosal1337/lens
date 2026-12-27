@@ -3,6 +3,7 @@
 import { useTranslation } from "@/lib/i18n/provider";
 
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { EmptyChart } from "@/components/chart/chart-frame";
 import { AxisTick } from "@/components/chart/axis-tick";
 import { ChartTooltip } from "@/components/chart/chart-tooltip";
 import { type BarPoint, toDaily, toMonthly } from "@/lib/analysis/buckets";
@@ -44,7 +45,7 @@ export function MonthlyBars({
 }) {
   const t = useTranslation();
   const fill = tone === "brand" ? series.brand : series.first;
-  if (data.length === 0) return null;
+  if (data.length === 0) return <EmptyChart />;
 
   return (
     <ResponsiveContainer width="100%" height="100%">

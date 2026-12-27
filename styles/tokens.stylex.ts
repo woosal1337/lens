@@ -136,7 +136,6 @@ export const shape = stylex.defineVars({
   headMin: "92px",
   captionMin: "36px",
   chartTitleMin: "48px",
-  toolbarMin: "68px",
   panelHeight: "520px",
   panelMin: "420px",
   fieldWidth: "260px",

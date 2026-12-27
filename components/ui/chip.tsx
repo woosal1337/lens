@@ -14,7 +14,8 @@ const styles = stylex.create({
     paddingBlock: space.s1,
     paddingInline: space.s2,
     borderRadius: shape.radiusS,
-    whiteSpace: "nowrap",
+    maxWidth: "100%",
+    overflowWrap: "anywhere",
     borderWidth: shape.hairline,
     borderStyle: "solid"
   },

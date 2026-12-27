@@ -351,30 +351,32 @@ export function DiffTab({ model }: { model: ExportModel }) {
               void choose();
             }}
           />
-          <Button
-            label={t("Open zip files")}
-            variant="quiet"
-            size="small"
-            disabled={busy}
-            onClick={() => zipRef.current?.click()}
-          />
-          {diff === null ? null : (
-            <FilterTabs
-              tabs={tabs}
-              active={view}
-              onSelect={(id) => {
-                setView(id as ViewId);
-              }}
-              label={t("Diff views")}
+          {detectBrowser().picker === "phone" ? null : (
+            <Button
+              label={t("Open zip files")}
+              variant="quiet"
+              size="small"
+              disabled={busy}
+              onClick={() => zipRef.current?.click()}
             />
           )}
           {diff === null ? null : (
-            <SearchField
-              value={query}
-              onChange={setQuery}
-              placeholder={t("Search an account")}
-              label={t("Search the diff")}
-            />
+            <>
+              <FilterTabs
+                tabs={tabs}
+                active={view}
+                onSelect={(id) => {
+                  setView(id as ViewId);
+                }}
+                label={t("Diff views")}
+              />
+              <SearchField
+                value={query}
+                onChange={setQuery}
+                placeholder={t("Search an account")}
+                label={t("Search the diff")}
+              />
+            </>
           )}
         </Toolbar>
       }
@@ -403,9 +405,9 @@ export function DiffTab({ model }: { model: ExportModel }) {
           {t.rich(
             "The comparison runs in memory. Open both folders again next time. Downloaded CSV files stay on your disk. A missing account can also mean a rename, deletion, or block. {0} {1} {2}",
             [
-              <p key="value-0" role="status">
+              <span key="value-0" role="status">
                 {status === null ? null : t.known(status)}
-              </p>,
+              </span>,
               <input
                 key="value-1"
                 ref={zipRef}

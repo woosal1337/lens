@@ -8,6 +8,8 @@ export type TipRow = { label: string; value: string; color?: string };
 const styles = stylex.create({
   root: {
     minWidth: shape.tipWidth,
+    maxWidth: "min(60vw, 32ch)",
+    overflowWrap: "anywhere",
     padding: space.s3,
     borderRadius: shape.radiusM,
     borderWidth: shape.hairline,
@@ -44,7 +46,7 @@ const styles = stylex.create({
     fontSize: type.microSize,
     letterSpacing: "normal",
     color: color.fgMuted,
-    whiteSpace: "nowrap"
+    overflowWrap: "anywhere"
   },
   value: {
     fontFamily: font.mono,

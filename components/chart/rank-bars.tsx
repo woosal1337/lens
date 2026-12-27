@@ -4,6 +4,7 @@ import { useTranslation } from "@/lib/i18n/provider";
 
 import * as stylex from "@stylexjs/stylex";
 import { Bar, BarChart, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { EmptyChart } from "@/components/chart/chart-frame";
 import { AxisTick } from "@/components/chart/axis-tick";
 import { ChartTooltip } from "@/components/chart/chart-tooltip";
 import { type RankPoint, toRanked } from "@/lib/analysis/buckets";
@@ -19,7 +20,7 @@ const LABEL_MAX = 17;
 const ROW_MAX = 26;
 const STUB = 2;
 const RADIUS: [number, number, number, number] = [0, 3, 3, 0];
-const MARGIN = { top: 2, right: VALUE_WIDTH, bottom: 2, left: 0 };
+
 const X_DOMAIN = [0, "dataMax"] as const;
 const LABEL_GAP = 8;
 const CURSOR = { fill: color.surfaceHover };
@@ -83,11 +84,18 @@ export function RankBars({
 }) {
   const t = useTranslation();
   const fill = tone === "brand" ? series.brand : series.first;
-  if (data.length === 0) return null;
+  if (data.length === 0) return <EmptyChart />;
 
+  const digits = Math.max(...data.map(({ value }) => t.count(value).length));
+  const margin = {
+    top: 2,
+    right: Math.max(VALUE_WIDTH, 7 * digits + LABEL_GAP),
+    bottom: 2,
+    left: 0
+  };
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <BarChart layout="vertical" data={data} margin={MARGIN} barCategoryGap="30%">
+      <BarChart layout="vertical" data={data} margin={margin} barCategoryGap="30%">
         <XAxis type="number" hide domain={X_DOMAIN} />
         <YAxis
           type="category"

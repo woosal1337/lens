@@ -58,7 +58,7 @@ function createWeekdays(t: Translator) {
 function createLede(t: Translator) {
   const LEDE: Record<ViewId, string> = {
     streams: t(
-      "Every timestamped stream on one axis. A darker block means a busier month. The orange row keeps 30 days only."
+      "Every timestamped stream on one axis. A darker block means a busier month. The blue row shows the last 30 days."
     ),
     table: t("The same streams as numbers, with the first and the last record in each one."),
     day: t("Pick a date. Lens then lists every action your export holds for that day, in order.")

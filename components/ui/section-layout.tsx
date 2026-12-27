@@ -11,16 +11,16 @@ const styles = stylex.create({
   root: {
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
-    gap: space.s6,
+    gap: { default: space.s6, "@media (max-width: 720px)": space.s4 },
     alignContent: "start",
     minHeight: shape.sectionMin
   },
   head: {
-    minHeight: shape.headMin,
+    minHeight: { default: shape.headMin, "@media (max-width: 720px)": "auto" },
     display: "flex",
     flexDirection: { default: "row", "@media (max-width: 720px)": "column" },
     alignItems: "flex-start",
-    gap: space.s4
+    gap: { default: space.s4, "@media (max-width: 720px)": space.s1 }
   },
   headInner: { flexGrow: 1, flexShrink: 1, flexBasis: "0%", minWidth: 0 },
   headAction: { flexShrink: 0, paddingBlockStart: space.s1 },
@@ -43,7 +43,7 @@ const styles = stylex.create({
     gap: space.s4,
     alignItems: "stretch"
   },
-  toolbar: { minHeight: shape.toolbarMin, display: "flex", alignItems: "center", minWidth: 0 },
+  toolbar: { display: "flex", alignItems: "center", minWidth: 0 },
   panel: { display: "grid", gridTemplateColumns: "minmax(0, 1fr)" }
 });
 
